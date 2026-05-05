@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AURUM — Jewellery You Can Trust</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C97A;
+      --gold-pale: #F5EDDA;
+      --obsidian: #0D0D0D;
+      --charcoal: #1A1A1A;
+      --smoke: #2E2E2E;
+      --ash: #6B6B6B;
+      --cream: #FAF7F2;
+      --white: #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--obsidian);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 4rem;
+      background: rgba(13,13,13,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem; font-weight: 300; letter-spacing: 0.25em;
+      color: var(--gold); text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--cream); text-decoration: none; opacity: 0.75;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+    .nav-cta {
+      font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+      padding: 0.6rem 1.6rem; border: 1px solid var(--gold);
+      color: var(--gold); text-decoration: none;
+      transition: background 0.25s, color 0.25s;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--obsidian); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      background: radial-gradient(ellipse 80% 80% at 50% 40%, #1a1508 0%, var(--obsidian) 70%);
+    }
+    .hero-bg-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,76,0.08);
+      animation: pulse-ring 6s ease-in-out infinite;
+    }
+    .hero-bg-ring:nth-child(1) { width: 700px; height: 700px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .hero-bg-ring:nth-child(2) { width: 950px; height: 950px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 1s; }
+    .hero-bg-ring:nth-child(3) { width: 1200px; height: 1200px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 2s; }
+    @keyframes pulse-ring {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 0.7; }
+    }
+    .hero-content {
+      position: relative; text-align: center; z-index: 2;
+      padding: 0 2rem;
+      animation: fade-up 1.2s ease forwards;
+    }
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+      display: flex; align-items: center; justify-content: center; gap: 1rem;
+    }
+    .hero-eyebrow::before, .hero-eyebrow::after {
+      content: ''; display: block; width: 40px; height: 1px; background: var(--gold); opacity: 0.5;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.2rem, 8vw, 7rem); font-weight: 300; line-height: 1.05;
+      letter-spacing: -0.01em; margin-bottom: 1.5rem;
+    }
+    .hero h1 em { font-style: italic; color: var(--gold-light); }
+    .hero-sub {
+      font-size: 1rem; font-weight: 300; opacity: 0.65; max-width: 480px; margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 1rem 2.5rem; background: var(--gold);
+      color: var(--obsidian); font-size: 0.82rem; letter-spacing: 0.12em;
+      text-transform: uppercase; text-decoration: none;
+      transition: background 0.25s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-ghost {
+      padding: 1rem 2.5rem; border: 1px solid rgba(201,168,76,0.4);
+      color: var(--cream); font-size: 0.82rem; letter-spacing: 0.12em;
+      text-transform: uppercase; text-decoration: none;
+      transition: border-color 0.25s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+    .scroll-indicator {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.4;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .scroll-line { width: 1px; height: 40px; background: var(--gold); opacity: 0.5; }
+    @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+    /* ── PAIN POINTS SECTION ── */
+    .section { padding: 7rem 4rem; }
+    .section-label {
+      font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.2;
+      max-width: 600px;
+    }
+    .section-title em { font-style: italic; color: var(--gold-light); }
+
+    .problems-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1px; margin-top: 5rem;
+      border: 1px solid rgba(201,168,76,0.12);
+    }
+    .problem-card {
+      padding: 3rem 2.5rem;
+      background: var(--charcoal);
+      border: 1px solid rgba(201,168,76,0.08);
+      position: relative; overflow: hidden;
+      transition: background 0.3s;
+    }
+    .problem-card::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.04) 0%, transparent 60%);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .problem-card:hover { background: #1f1f1f; }
+    .problem-card:hover::before { opacity: 1; }
+    .problem-icon {
+      font-size: 2rem; margin-bottom: 1.5rem; display: block;
+      filter: grayscale(0.3);
+    }
+    .problem-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 4rem; font-weight: 300; line-height: 1;
+      color: rgba(201,168,76,0.12); position: absolute;
+      top: 1.5rem; right: 2rem; pointer-events: none;
+    }
+    .problem-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 400; margin-bottom: 0.8rem;
+      color: var(--cream);
+    }
+    .problem-card p {
+      font-size: 0.88rem; line-height: 1.7; opacity: 0.6;
+    }
+    .problem-solution {
+      margin-top: 1.2rem; padding-top: 1.2rem;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      font-size: 0.82rem; color: var(--gold-light);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .problem-solution::before { content: '✦'; font-size: 0.6rem; }
+
+    /* ── TRUST SECTION ── */
+    .trust-section {
+      background: var(--charcoal);
+      padding: 6rem 4rem;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+      align-items: center;
+    }
+    .trust-visual {
+      position: relative; aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .trust-cert-badge {
+      width: 220px; height: 220px; border-radius: 50%;
+      border: 2px solid var(--gold);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.5rem;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      animation: rotate-badge 20s linear infinite;
+    }
+    @keyframes rotate-badge {
+      0% { box-shadow: 0 0 30px rgba(201,168,76,0.1), inset 0 0 30px rgba(201,168,76,0.05); }
+      50% { box-shadow: 0 0 60px rgba(201,168,76,0.2), inset 0 0 60px rgba(201,168,76,0.1); }
+      100% { box-shadow: 0 0 30px rgba(201,168,76,0.1), inset 0 0 30px rgba(201,168,76,0.05); }
+    }
+    .trust-cert-badge .badge-icon { font-size: 2.5rem; }
+    .trust-cert-badge .badge-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 400; color: var(--gold);
+      text-align: center; line-height: 1.3;
+    }
+    .trust-cert-badge .badge-sub {
+      font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+      opacity: 0.5; text-align: center;
+    }
+    .trust-orbit {
+      position: absolute; width: 340px; height: 340px;
+      border: 1px dashed rgba(201,168,76,0.2); border-radius: 50%;
+      animation: spin 25s linear infinite;
+    }
+    .trust-orbit-dot {
+      position: absolute; width: 8px; height: 8px;
+      background: var(--gold); border-radius: 50%;
+      top: -4px; left: 50%; transform: translateX(-50%);
+    }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .trust-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem;
+    }
+    .stat-item { }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 300; color: var(--gold);
+      display: block; line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.78rem; letter-spacing: 0.08em; opacity: 0.55; margin-top: 0.3rem;
+    }
+
+    /* ── TRY-ON SECTION ── */
+    .tryon-section {
+      padding: 7rem 4rem;
+      background: linear-gradient(180deg, var(--obsidian) 0%, #0f0d07 100%);
+      text-align: center;
+    }
+    .tryon-cards {
+      display: flex; gap: 2rem; margin-top: 4rem;
+      overflow-x: auto; padding-bottom: 1rem; justify-content: center;
+      flex-wrap: wrap;
+    }
+    .tryon-card {
+      flex: 0 0 260px; background: var(--charcoal);
+      border: 1px solid rgba(201,168,76,0.12);
+      padding: 2.5rem 2rem; text-align: center;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .tryon-card:hover { transform: translateY(-8px); border-color: rgba(201,168,76,0.4); }
+    .tryon-card .ring-preview {
+      width: 100px; height: 100px; margin: 0 auto 1.5rem;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+      border: 2px solid rgba(201,168,76,0.2);
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .tryon-card:hover .ring-preview { border-color: var(--gold); box-shadow: 0 0 30px rgba(201,168,76,0.2); }
+    .tryon-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; margin-bottom: 0.5rem;
+    }
+    .tryon-card .price {
+      color: var(--gold); font-size: 0.95rem; margin-bottom: 0.8rem;
+    }
+    .tryon-card .material {
+      font-size: 0.75rem; opacity: 0.5; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .tryon-card .cert-tag {
+      display: inline-block; margin-top: 1rem;
+      padding: 0.25rem 0.75rem; border: 1px solid rgba(201,168,76,0.3);
+      font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light);
+    }
+
+    /* ── SIZE GUIDE ── */
+    .size-section {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+      background: var(--charcoal);
+    }
+    .size-content { padding: 6rem 4rem; }
+    .size-tool {
+      background: var(--smoke); padding: 4rem 3rem;
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .size-tool h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 300;
+    }
+    .size-slider-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.78rem; opacity: 0.6; margin-bottom: 0.5rem;
+    }
+    .size-slider {
+      -webkit-appearance: none; width: 100%; height: 2px;
+      background: rgba(201,168,76,0.2); outline: none;
+    }
+    .size-slider::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 18px; height: 18px;
+      border-radius: 50%; background: var(--gold); cursor: pointer;
+      box-shadow: 0 0 15px rgba(201,168,76,0.4);
+    }
+    .size-result {
+      background: rgba(201,168,76,0.07);
+      border: 1px solid rgba(201,168,76,0.2);
+      padding: 1.5rem; text-align: center;
+    }
+    .size-result .result-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; color: var(--gold); display: block;
+    }
+    .size-result .result-label { font-size: 0.78rem; opacity: 0.6; }
+
+    /* ── ETHICS SECTION ── */
+    .ethics-section { padding: 7rem 4rem; }
+    .ethics-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 4rem;
+    }
+    .ethics-card {
+      padding: 2.5rem; border-top: 2px solid rgba(201,168,76,0.3);
+      transition: border-color 0.3s;
+    }
+    .ethics-card:hover { border-color: var(--gold); }
+    .ethics-card .e-icon { font-size: 2rem; margin-bottom: 1rem; display: block; }
+    .ethics-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; margin-bottom: 0.7rem;
+    }
+    .ethics-card p { font-size: 0.85rem; line-height: 1.7; opacity: 0.6; }
+    .ethics-card .progress-bar {
+      margin-top: 1.2rem; height: 2px; background: rgba(201,168,76,0.1); position: relative;
+    }
+    .ethics-card .progress-fill {
+      height: 100%; background: var(--gold);
+      transition: width 1.5s ease;
+    }
+    .ethics-card .progress-pct {
+      font-size: 0.75rem; color: var(--gold); margin-top: 0.4rem;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      padding: 8rem 4rem; text-align: center;
+      background: radial-gradient(ellipse 70% 70% at 50% 50%, #1a1508 0%, var(--obsidian) 70%);
+      position: relative;
+    }
+    .cta-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300;
+      max-width: 600px; margin: 0 auto 1.5rem;
+      line-height: 1.15;
+    }
+    .cta-section h2 em { font-style: italic; color: var(--gold-light); }
+    .cta-section p { opacity: 0.6; max-width: 420px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .email-form {
+      display: flex; gap: 0; max-width: 440px; margin: 0 auto;
+    }
+    .email-form input {
+      flex: 1; padding: 1rem 1.5rem; background: var(--charcoal);
+      border: 1px solid rgba(201,168,76,0.25); border-right: none;
+      color: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      outline: none;
+    }
+    .email-form input::placeholder { opacity: 0.4; }
+    .email-form input:focus { border-color: rgba(201,168,76,0.6); }
+    .email-form button {
+      padding: 1rem 1.8rem; background: var(--gold);
+      color: var(--obsidian); font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+      border: none; cursor: pointer; white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .email-form button:hover { background: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(201,168,76,0.12);
+      padding: 3rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; color: var(--gold); letter-spacing: 0.2em;
+    }
+    .footer-links { display: flex; gap: 2rem; }
+    .footer-links a {
+      font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--cream); text-decoration: none; opacity: 0.4;
+      transition: opacity 0.2s;
+    }
+    .footer-links a:hover { opacity: 1; }
+    .footer-copy { font-size: 0.75rem; opacity: 0.3; }
+
+    /* ── BANNER ── */
+    .announcement-bar {
+      background: var(--gold); color: var(--obsidian);
+      text-align: center; padding: 0.7rem;
+      font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      .nav-links { display: none; }
+      .section, .ethics-section, .tryon-section, .cta-section { padding: 5rem 2rem; }
+      .trust-section { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+      .size-section { grid-template-columns: 1fr; }
+      .size-content { padding: 4rem 2rem; }
+      .size-tool { padding: 3rem 2rem; }
+      .ethics-grid { grid-template-columns: 1fr; }
+      footer { padding: 2rem; flex-direction: column; text-align: center; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      overflow: hidden; border-top: 1px solid rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+      padding: 1.2rem 0; background: #111;
+    }
+    .marquee-track {
+      display: flex; gap: 3rem; width: max-content;
+      animation: marquee 30s linear infinite;
+    }
+    .marquee-track span {
+      font-size: 0.7rem; letter-spacing: 0.25em; text-transform: uppercase;
+      opacity: 0.45; white-space: nowrap;
+    }
+    .marquee-track .dot { color: var(--gold); opacity: 1; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  </style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  Free Hallmark Certification on Every Purchase · Lifetime Buyback Guarantee · 30-Day Hassle-Free Returns
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">AURUM</a>
+  <ul class="nav-links">
+    <li><a href="#problems">Why Us</a></li>
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#size-guide">Size Guide</a></li>
+    <li><a href="#ethics">Ethics</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Book Consultation</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-ring"></div>
+  <div class="hero-bg-ring"></div>
+  <div class="hero-bg-ring"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Jewellery Reimagined</p>
+    <h1>Where Trust Meets<br><em>Timeless Beauty</em></h1>
+    <p class="hero-sub">We solve every frustration you've faced buying jewellery — authenticity doubts, sizing confusion, hidden markups, and ethical blind spots.</p>
+    <div class="hero-btns">
+      <a href="#collection" class="btn-primary">Explore Collection</a>
+      <a href="#problems" class="btn-ghost">See How We're Different</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>BIS Hallmark Certified</span><span class="dot">✦</span>
+    <span>Ethically Sourced Diamonds</span><span class="dot">✦</span>
+    <span>Virtual Try-On</span><span class="dot">✦</span>
+    <span>Lifetime Buyback</span><span class="dot">✦</span>
+    <span>Free Resizing</span><span class="dot">✦</span>
+    <span>Lab-Grown Options</span><span class="dot">✦</span>
+    <span>No Hidden Charges</span><span class="dot">✦</span>
+    <span>30-Day Returns</span><span class="dot">✦</span>
+    <span>BIS Hallmark Certified</span><span class="dot">✦</span>
+    <span>Ethically Sourced Diamonds</span><span class="dot">✦</span>
+    <span>Virtual Try-On</span><span class="dot">✦</span>
+    <span>Lifetime Buyback</span><span class="dot">✦</span>
+    <span>Free Resizing</span><span class="dot">✦</span>
+    <span>Lab-Grown Options</span><span class="dot">✦</span>
+    <span>No Hidden Charges</span><span class="dot">✦</span>
+    <span>30-Day Returns</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- PAIN POINTS SECTION -->
+<section class="section reveal" id="problems">
+  <p class="section-label">Market Research Insights</p>
+  <h2 class="section-title">The 5 Problems <em>Every</em> Jewellery Buyer Faces</h2>
+  <p style="opacity:0.55; max-width:520px; margin-top:1rem; line-height:1.7; font-size:0.9rem;">
+    Research shows 33% of buyers doubt authenticity, 47% want customization, and most fear overpaying. We built AURUM to solve all of it.
+  </p>
+
+  <div class="problems-grid">
+    <div class="problem-card reveal">
+      <span class="problem-number">01</span>
+      <span class="problem-icon">🔍</span>
+      <h3>No Authenticity Proof</h3>
+      <p>33% of online buyers report concerns about receiving fake or misrepresented jewellery. Counterfeit pieces account for 21% of online jewellery sales globally.</p>
+      <div class="problem-solution">Every AURUM piece ships with BIS Hallmark + digital blockchain certificate</div>
+    </div>
+    <div class="problem-card reveal">
+      <span class="problem-number">02</span>
+      <span class="problem-icon">👁️</span>
+      <h3>Can't Try Before Buying</h3>
+      <p>62% of buyers still prefer in-store because they can't visualise how a piece looks on them online. Returns are costly and time-consuming.</p>
+      <div class="problem-solution">AR Virtual Try-On — see any piece on your hand in real time</div>
+    </div>
+    <div class="problem-card reveal">
+      <span class="problem-number">03</span>
+      <span class="problem-icon">📏</span>
+      <h3>Wrong Ring Size</h3>
+      <p>Ring sizing is the #1 reason for returns. Most sites offer a confusing chart; customers guess wrong and get stuck with exchange fees.</p>
+      <div class="problem-solution">Interactive size finder + free resizing once per piece, lifetime</div>
+    </div>
+    <div class="problem-card reveal">
+      <span class="problem-number">04</span>
+      <span class="problem-icon">💰</span>
+      <h3>Opaque Pricing & Markups</h3>
+      <p>Traditional jewellers mark up 200–400% with zero explanation. Consumers have no idea what they're actually paying for.</p>
+      <div class="problem-solution">Transparent cost breakdown: metal value + labour + design fee — always visible</div>
+    </div>
+    <div class="problem-card reveal">
+      <span class="problem-number">05</span>
+      <span class="problem-icon">🌱</span>
+      <h3>Ethical & Sustainability Doubts</h3>
+      <p>78% of consumers care about sustainability. 59% of millennials want ethically sourced jewellery but can't verify brand claims.</p>
+      <div class="problem-solution">Full supply-chain traceability from mine/lab to your door</div>
+    </div>
+    <div class="problem-card reveal" style="background: rgba(201,168,76,0.04);">
+      <span class="problem-number">06</span>
+      <span class="problem-icon">🎨</span>
+      <h3>No Personalisation</h3>
+      <p>Demand for customised jewellery rose 47% globally. Yet most brands offer zero customisation or charge absurd premiums for it.</p>
+      <div class="problem-solution">Design-your-own studio: choose metal, stone, engraving — no extra fee</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST / CERTIFICATION SECTION -->
+<section class="trust-section reveal" id="trust">
+  <div class="trust-text">
+    <p class="section-label">Built on Trust</p>
+    <h2 class="section-title">Every Piece <em>Certified</em> & Verified</h2>
+    <p style="opacity:0.6; margin-top:1.2rem; line-height:1.7; font-size:0.9rem;">
+      We partner with government-certified assay offices and issue a scannable digital certificate with each piece — proving metal purity, stone grade, and origin.
+    </p>
+    <ul style="margin-top:2rem; display:flex; flex-direction:column; gap:1rem; list-style:none;">
+      <li style="display:flex; gap:1rem; align-items:flex-start;">
+        <span style="color:var(--gold); font-size:1rem; margin-top:2px;">✦</span>
+        <div>
+          <strong style="font-size:0.9rem;">BIS Hallmark</strong>
+          <p style="font-size:0.82rem; opacity:0.55; margin-top:0.2rem;">India's highest standard of gold & silver purity certification</p>
+        </div>
+      </li>
+      <li style="display:flex; gap:1rem; align-items:flex-start;">
+        <span style="color:var(--gold); font-size:1rem; margin-top:2px;">✦</span>
+        <div>
+          <strong style="font-size:0.9rem;">GIA Diamond Grading</strong>
+          <p style="font-size:0.82rem; opacity:0.55; margin-top:0.2rem;">Internationally recognised 4C grading on every diamond</p>
+        </div>
+      </li>
+      <li style="display:flex; gap:1rem; align-items:flex-start;">
+        <span style="color:var(--gold); font-size:1rem; margin-top:2px;">✦</span>
+        <div>
+          <strong style="font-size:0.9rem;">Blockchain Provenance</strong>
+          <p style="font-size:0.82rem; opacity:0.55; margin-top:0.2rem;">Scan the QR on any piece to trace its full journey</p>
+        </div>
+      </li>
+    </ul>
+    <div class="trust-stats">
+      <div class="stat-item">
+        <span class="stat-num">12K+</span>
+        <div class="stat-label">Pieces certified & sold</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">0%</span>
+        <div class="stat-label">Authenticity disputes</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">98%</span>
+        <div class="stat-label">Customer satisfaction</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">30d</span>
+        <div class="stat-label">Free return window</div>
+      </div>
+    </div>
+  </div>
+  <div class="trust-visual">
+    <div class="trust-orbit">
+      <div class="trust-orbit-dot"></div>
+    </div>
+    <div class="trust-cert-badge">
+      <span class="badge-icon">🏆</span>
+      <span class="badge-text">Certified<br>Authentic</span>
+      <span class="badge-sub">BIS · GIA · Blockchain</span>
+    </div>
+  </div>
+</section>
+
+<!-- VIRTUAL TRY-ON / COLLECTION -->
+<section class="tryon-section reveal" id="collection">
+  <p class="section-label">Virtual Try-On Collection</p>
+  <h2 class="section-title" style="margin:0 auto; text-align:center;">See It On You <em>Before</em> You Buy</h2>
+  <p style="opacity:0.55; max-width:480px; margin:1rem auto 0; font-size:0.9rem; line-height:1.7;">
+    Point your camera at your hand and any piece appears on you — lifelike, to scale, in real lighting.
+  </p>
+
+  <div class="tryon-cards">
+    <div class="tryon-card reveal">
+      <div class="ring-preview">💍</div>
+      <h4>Eternal Solitaire</h4>
+      <div class="price">₹ 48,500</div>
+      <div class="material">18KT Yellow Gold · 0.5ct GIA Diamond</div>
+      <span class="cert-tag">BIS + GIA Certified</span>
+    </div>
+    <div class="tryon-card reveal">
+      <div class="ring-preview">📿</div>
+      <h4>Layered Luminary</h4>
+      <div class="price">₹ 24,200</div>
+      <div class="material">925 Sterling Silver · Lab-Grown Emerald</div>
+      <span class="cert-tag">BIS Certified · Ethical</span>
+    </div>
+    <div class="tryon-card reveal">
+      <div class="ring-preview">✨</div>
+      <h4>Celestial Halo</h4>
+      <div class="price">₹ 62,000</div>
+      <div class="material">22KT Rose Gold · Natural Sapphire</div>
+      <span class="cert-tag">BIS + GIA Certified</span>
+    </div>
+    <div class="tryon-card reveal">
+      <div class="ring-preview">🌙</div>
+      <h4>Luna Crescent</h4>
+      <div class="price">₹ 18,750</div>
+      <div class="material">18KT White Gold · Lab-Grown Diamond</div>
+      <span class="cert-tag">Eco-Friendly · BIS</span>
+    </div>
+  </div>
+
+  <div style="margin-top:3rem;">
+    <a href="#" class="btn-primary">Try On Virtually →</a>
+  </div>
+</section>
+
+<!-- SIZE GUIDE TOOL -->
+<section class="size-section" id="size-guide">
+  <div class="size-content reveal">
+    <p class="section-label">No More Wrong Sizes</p>
+    <h2 class="section-title">Find Your <em>Perfect</em> Fit Instantly</h2>
+    <p style="opacity:0.6; margin-top:1.2rem; line-height:1.7; font-size:0.9rem;">
+      Wrong ring size is the #1 cause of returns. Our interactive guide gives you your exact ring size in seconds — no guessing, no jeweller visit needed.
+    </p>
+    <p style="opacity:0.55; margin-top:1.5rem; font-size:0.85rem; line-height:1.6;">
+      Wrap a string around your finger at the widest point. Measure the length in mm and use our slider. Every AURUM ring also ships with <strong style="color:var(--gold);">one free resize</strong> — just in case.
+    </p>
+  </div>
+  <div class="size-tool reveal">
+    <h3>Ring Size Finder</h3>
+    <div>
+      <div class="size-slider-label">
+        <span>Finger circumference (mm)</span>
+        <span id="mm-val">52 mm</span>
+      </div>
+      <input type="range" class="size-slider" id="size-range" min="44" max="72" value="52"
+        oninput="updateSize(this.value)">
+    </div>
+    <div class="size-result">
+      <span class="result-num" id="size-result">9</span>
+      <div class="result-label">Your Indian Ring Size (also: US 6 / EU 52)</div>
+    </div>
+    <p style="font-size:0.78rem; opacity:0.5; line-height:1.6;">
+      Size chart: Indian sizes 1–30 mapped to international standards. Can't measure right now? Order your free <strong style="color:var(--gold-light);">size kit</strong> — delivered in 2 days.
+    </p>
+    <a href="#" class="btn-primary" style="text-align:center; display:block;">Order Free Size Kit</a>
+  </div>
+</section>
+
+<!-- ETHICS & SUSTAINABILITY -->
+<section class="ethics-section reveal" id="ethics">
+  <p class="section-label">Transparency & Ethics</p>
+  <h2 class="section-title">Jewellery You Can <em>Feel Good</em> Wearing</h2>
+  <p style="opacity:0.55; max-width:520px; margin-top:1rem; line-height:1.7; font-size:0.9rem;">
+    78% of consumers care about sustainability but can't verify brand claims. We publish our numbers publicly — every year.
+  </p>
+
+  <div class="ethics-grid">
+    <div class="ethics-card reveal">
+      <span class="e-icon">🌍</span>
+      <h4>Conflict-Free Sourcing</h4>
+      <p>100% of our diamonds and coloured gemstones are sourced from Kimberley Process certified mines or reputable lab-grown suppliers.</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+      <div class="progress-pct">100% Conflict-Free</div>
+    </div>
+    <div class="ethics-card reveal">
+      <span class="e-icon">♻️</span>
+      <h4>Recycled Metals</h4>
+      <p>68% of our gold and silver is sourced from recycled material, dramatically reducing our mining footprint and carbon emissions.</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:68%"></div></div>
+      <div class="progress-pct">68% Recycled Content</div>
+    </div>
+    <div class="ethics-card reveal">
+      <span class="e-icon">🔬</span>
+      <h4>Lab-Grown Options</h4>
+      <p>Every design is available in lab-grown diamond variants — identical beauty, 40% lower price, and 90% less environmental impact.</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+      <div class="progress-pct">90% Less Environmental Impact</div>
+    </div>
+    <div class="ethics-card reveal">
+      <span class="e-icon">👩‍🏭</span>
+      <h4>Artisan Fair Wages</h4>
+      <p>All our karigars (artisans) earn 40% above industry average. We publish our wage structure openly as part of our social commitment.</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+      <div class="progress-pct">Fair Wage Certified</div>
+    </div>
+    <div class="ethics-card reveal">
+      <span class="e-icon">📦</span>
+      <h4>Zero-Waste Packaging</h4>
+      <p>Our packaging is 100% recyclable, seed-embedded paper boxes. Plant your box and grow wildflowers — we mean it literally.</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+      <div class="progress-pct">Zero Plastic Packaging</div>
+    </div>
+    <div class="ethics-card reveal">
+      <span class="e-icon">💸</span>
+      <h4>Transparent Pricing</h4>
+      <p>Every product page shows a live cost breakdown: today's metal rate + making charges + stone cost + our margin. No surprises.</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%"></div></div>
+      <div class="progress-pct">Full Price Transparency</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section reveal" id="cta">
+  <p class="section-label">Join the Movement</p>
+  <h2>Start Your Jewellery <em>Journey</em> the Right Way</h2>
+  <p>Get early access to new collections, personalised recommendations, and exclusive members-only pricing.</p>
+  <form class="email-form" onsubmit="handleSubmit(event)">
+    <input type="email" placeholder="Your email address" id="email-input" required/>
+    <button type="submit">Join Now</button>
+  </form>
+  <p id="form-msg" style="margin-top:1rem; color:var(--gold-light); font-size:0.82rem; display:none;">
+    ✦ Welcome! We'll be in touch soon.
+  </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">AURUM</div>
+  <nav class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Collection</a>
+    <a href="#">Certifications</a>
+    <a href="#">Ethics Report</a>
+    <a href="#">Contact</a>
+  </nav>
+  <span class="footer-copy">© 2026 AURUM Jewellery. All rights reserved.</span>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Ring size finder
+  const sizeMap = {
+    44: {ind:'1', us:'1.5', eu:'44'},
+    46: {ind:'3', us:'2.5', eu:'46'},
+    48: {ind:'5', us:'4', eu:'48'},
+    50: {ind:'8', us:'5', eu:'50'},
+    52: {ind:'9', us:'6', eu:'52'},
+    54: {ind:'11', us:'6.5', eu:'54'},
+    56: {ind:'13', us:'7.5', eu:'56'},
+    58: {ind:'15', us:'8.5', eu:'58'},
+    60: {ind:'17', us:'9', eu:'60'},
+    62: {ind:'19', us:'10', eu:'62'},
+    64: {ind:'21', us:'11', eu:'64'},
+    66: {ind:'22', us:'11.5', eu:'66'},
+    68: {ind:'24', us:'12.5', eu:'68'},
+    70: {ind:'26', us:'13', eu:'70'},
+    72: {ind:'28', us:'14', eu:'72'}
+  };
+
+  function updateSize(v) {
+    v = parseInt(v);
+    document.getElementById('mm-val').textContent = v + ' mm';
+    // Find nearest key
+    const keys = Object.keys(sizeMap).map(Number);
+    const nearest = keys.reduce((a, b) => Math.abs(b-v) < Math.abs(a-v) ? b : a);
+    const s = sizeMap[nearest];
+    document.getElementById('size-result').textContent = s.ind;
+    document.querySelector('.result-label').textContent = 
+      `Indian Size ${s.ind}  ·  US ${s.us}  ·  EU ${s.eu}`;
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('email-input').value = '';
+    document.getElementById('form-msg').style.display = 'block';
+  }
+
+  // Progress bar animation on scroll
+  const ethicsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.querySelectorAll('.progress-fill').forEach(bar => {
+          bar.style.width = bar.style.width;
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelector('.ethics-grid') && ethicsObserver.observe(document.querySelector('.ethics-grid'));
+</script>
+</body>
+</html>
